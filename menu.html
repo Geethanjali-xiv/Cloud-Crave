@@ -1,0 +1,318 @@
+<!-- ========================= menu.html (Menu Page) ========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Crave | Menu</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Background blur */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("https://as1.ftcdn.net/v2/jpg/02/52/38/80/1000_F_252388016_KjPnB9vglSCuUJAumCDNbmMzGdzPAucK.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(6px);
+      transform: scale(1.1);
+      z-index: -2;
+    }
+
+    header { 
+      background: white; 
+      padding: 20px; 
+      text-align: center; 
+    }
+
+    header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px;
+      margin: 0;
+    }
+
+    .menu { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); 
+      gap: 20px; 
+      padding: 30px; 
+    }
+
+    .card { 
+      background: white; 
+      padding: 15px; 
+      border-radius: 12px; 
+      text-align: center; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+    }
+
+    .card img { 
+      width: 100%; 
+      height: 140px; 
+      object-fit: cover; 
+      border-radius: 10px; 
+    }
+
+    .quantity-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .quantity-controls button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: skyblue;
+      color: black;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .quantity-controls span {
+      min-width: 20px;
+      display: inline-block;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .cart { 
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 400px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .btn-checkout {
+      background: skyblue;
+      color: black;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-checkout:hover {
+      background: #6ec1e4;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Cloud Crave Menu</h1>
+</header>
+
+<div class="menu">
+  <!-- All Items -->
+  <div class="card">
+    <img src="https://theartisticcook.com/wp-content/uploads/2024/01/Vegetablebiryani1.jpg">
+    <h3>Veg Biryani</h3>
+    <p>₹150</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.r6T2zRnyrrP8LdtOEaGVowHaGl">
+    <h3>Chicken Biryani</h3>
+    <p>₹220</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://vegrecipeskitchen.com/wp-content/uploads/2023/11/Paneer-Biryani-recipe.jpg">
+    <h3>Paneer Biryani</h3>
+    <p>₹190</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://i1.wp.com/vegecravings.com/wp-content/uploads/2017/04/jeera-rice-recipe-step-by-step-instructions.jpg">
+    <h3>Jeera Rice</h3>
+    <p>₹120</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://www.ruchiskitchen.com/wp-content/uploads/2020/12/Paneer-butter-masala-recipe-3.jpg">
+    <h3>Paneer Butter Masala</h3>
+    <p>₹180</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.ev6xzg0Dii6GczF32jMjYQHaJb">
+    <h3>Butter Chicken</h3>
+    <p>₹230</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.herzindagi.info/image/2022/Oct/types-of-tadka-for-dal.jpg">
+    <h3>Dal Tadka</h3>
+    <p>₹140</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.cMa0VSkJUlyY8gvV3xc-ywHaEK">
+    <h3>Butter Naan</h3>
+    <p>₹40</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2016/09/khasta-roti-recipe-2-1-580x580.jpg">
+    <h3>Tandoori Roti</h3>
+    <p>₹25</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.Hoas4AtQuHYiSv4_MkfMhwHaJ4">
+    <h3>Chicken 65</h3>
+    <p>₹180</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://khalsahouse.com.au/wp-content/uploads/2022/01/No-onion-no-garlic-Indian-restaurant-in-Melbourne.jpg">
+    <h3>Samosa (2 pcs)</h3>
+    <p>₹40</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://bakewithzoha.com/wp-content/uploads/2023/04/gulab-jamun-featured.jpg">
+    <h3>Gulab Jamun</h3>
+    <p>₹60</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.pinimg.com/originals/3a/df/64/3adf648498e294d847b457d7b81dd193.jpg">
+    <h3>Ice Cream</h3>
+    <p>₹80</p>
+    <div class="quantity-controls">
+      <button onclick="changeQuantity(this,-1)">-</button>
+      <span class="qty">0</span>
+      <button onclick="changeQuantity(this,1)">+</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="cart">
+  <h2>Total: ₹<span id="total">0</span></h2>
+  <button class="btn-checkout" onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+  function changeQuantity(btn, change) {
+    const qtySpan = btn.parentElement.querySelector('.qty');
+    const price = parseInt(btn.closest('.card').querySelector('p').innerText.replace('₹',''));
+    let qty = parseInt(qtySpan.innerText);
+
+    qty += change;
+    if (qty < 0) qty = 0;
+    qtySpan.innerText = qty;
+
+    updateTotal();
+  }
+
+  function updateTotal() {
+    let total = 0;
+    document.querySelectorAll('.card').forEach(card => {
+      const price = parseInt(card.querySelector('p').innerText.replace('₹',''));
+      const qty = parseInt(card.querySelector('.qty').innerText);
+      total += price * qty;
+    });
+    document.getElementById('total').innerText = total;
+  }
+
+  function checkout() {
+    const totalAmount = document.getElementById('total').innerText;
+    if(totalAmount == 0){
+      alert("Please add some items to checkout!");
+      return;
+    }
+    window.location.href = 'payment.html?amt=' + totalAmount;
+  }
+</script>
+
+</body>
+</html>
